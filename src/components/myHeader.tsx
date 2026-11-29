@@ -5,25 +5,10 @@ import { Separator } from './ui/separator'
 import AboutMe from './aboutMe'
 import { Mail, Phone } from 'lucide-react'
 import { avatarService, contactService } from '@/services/myInfo.service'
-import { Buffer } from 'node:buffer'
 
-const getAvatarDataUrl = async (): Promise<string | null> => {
-  try {
-    const avatarBlob = await avatarService.getAvatar()
-    const mimeType = avatarBlob.type || 'image/jpeg'
-
-    // The avatar endpoint may return JSON errors in some environments.
-    if (!mimeType.startsWith('image/')) return null
-
-    const imageBuffer = Buffer.from(await avatarBlob.arrayBuffer())
-    return `data:${mimeType};base64,${imageBuffer.toString('base64')}`
-  } catch {
-    return null
-  }
-}
 
 export default async function MyHeader() {
-  const [contactResponse, avatarSrc] = await Promise.all([contactService.getContact().catch(() => null), getAvatarDataUrl()])
+  const [contactResponse, avatarResponse] = await Promise.all([contactService.getContact().catch(() => null), avatarService.getAvatar().catch(() => null)])
 
   const contact = contactResponse?.isSuccess ? contactResponse.data : null
   const publicMap = contact?.publicMap
@@ -32,6 +17,7 @@ export default async function MyHeader() {
   const email = contact?.email ?? ''
   const showPhone = Boolean(publicMap?.phone && phone)
   const showEmail = Boolean(publicMap?.email && email)
+  const avatarUrl = avatarResponse?.isSuccess ? avatarResponse.data.url : '/images/avatar_felixsiu.jpeg'
 
   return (
     <header>
@@ -46,7 +32,7 @@ export default async function MyHeader() {
           {/* right column */}
           <CardAvatar>
             <Avatar size="2xl">
-              <AvatarImage src={avatarSrc ?? '/images/avatar_felixsiu.jpeg'} />
+              <AvatarImage src={avatarUrl} />
               <AvatarFallback>Felix</AvatarFallback>
             </Avatar>
           </CardAvatar>

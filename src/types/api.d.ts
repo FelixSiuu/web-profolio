@@ -83,3 +83,7 @@ declare interface Contact {
   createTime: string | null
   updateTime: string | null
 }
+
+declare interface AvatarVo {
+  url: string
+}
