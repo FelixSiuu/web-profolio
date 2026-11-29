@@ -54,9 +54,9 @@ export const contactService = {
 }
 
 export const avatarService = {
-  getAvatar: async (): Promise<Blob> => {
+  getAvatar: async (): Promise<BaseVo<AvatarVo>> => {
     const url = `${username}/avatar`
-    return api.get(url, { responseType: 'blob' })
+    return safeGet<AvatarVo>(url)
   }
 }
 
