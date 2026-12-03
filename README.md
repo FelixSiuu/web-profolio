@@ -1,6 +1,6 @@
 # Felix Siu portfolio
 
-Public Next.js site (`felix-siu-profolio`) for the homepage, project index, and project detail pages. Profile and project content comes from the public API. The current package version is `0.3.0`.
+Public Next.js site (`felix-siu-profolio`) for the homepage, project index, and project detail pages. Profile and project content comes from the public API. The current package version is `0.3.1`.
 
 ## Getting started
 
