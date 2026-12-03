@@ -11,12 +11,11 @@ export default async function MyHeader() {
   const [contactResponse, avatarResponse] = await Promise.all([contactService.getContact().catch(() => null), avatarService.getAvatar().catch(() => null)])
 
   const contact = contactResponse?.isSuccess ? contactResponse.data : null
-  const publicMap = contact?.publicMap
-  const displayName = publicMap?.displayName && contact?.displayName ? contact.displayName : 'Siu Chi Fai'
+  const displayName = contact?.displayName ? contact.displayName : 'Siu Chi Fai'
   const phone = contact?.phone ?? ''
   const email = contact?.email ?? ''
-  const showPhone = Boolean(publicMap?.phone && phone)
-  const showEmail = Boolean(publicMap?.email && email)
+  const showPhone = Boolean(phone)
+  const showEmail = Boolean(email)
   const avatarUrl = avatarResponse?.isSuccess ? avatarResponse.data.url : '/images/avatar_felixsiu.jpeg'
 
   return (
