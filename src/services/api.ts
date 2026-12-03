@@ -1,48 +1,85 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import axios from 'axios'
-import type { InternalAxiosRequestConfig, AxiosResponse } from 'axios'
+import { unstable_rethrow } from 'next/navigation'
+import { connection } from 'next/server'
 
-declare module 'axios' {
-  export interface AxiosInstance {
-    get(url: string, config: AxiosRequestConfig & { responseType: 'blob' }): Promise<Blob>
-    get<T = any>(url: string, config?: AxiosRequestConfig): Promise<BaseVo<T>>
-    post<T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<BaseVo<T>>
-    put<T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<BaseVo<T>>
-    delete<T = any>(url: string, config?: AxiosRequestConfig): Promise<BaseVo<T>>
+const PUBLIC_API_PREFIX = '/api/v1/public'
+const REQUEST_TIMEOUT_MS = 10_000
+const MAX_RETRIES = 2
+const RETRY_BASE_DELAY_MS = 200
+
+type QueryValue = string | number | boolean
+
+export class PublicApiError extends Error {
+  readonly status: number | null
+
+  constructor(message: string, status: number | null) {
+    super(message)
+    this.name = 'PublicApiError'
+    this.status = status
   }
 }
-const api = axios.create({
-  baseURL: `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1/public`,
-  timeout: 10000,
-  headers: {
-    'Content-Type': 'application/json'
-  }
-})
 
-api.interceptors.request.use(
-  (config: InternalAxiosRequestConfig) => {
-    return config
-  },
-  (error) => {
-    return Promise.reject(error)
+const resolveApiOrigin = (): string => {
+  const configured = process.env.API_BASE_URL ?? process.env.NEXT_PUBLIC_API_BASE_URL
+  if (!configured) {
+    throw new PublicApiError('Missing API_BASE_URL', null)
   }
-)
 
-// Response 攔截器
-api.interceptors.response.use(
-  (response: AxiosResponse) => {
-    return response.data as any
-  },
-  (error) => {
-    if (error.response) {
-      switch (error.response.status) {
-        case 500:
-          console.error('💥 伺服器內部錯誤 (500)')
-          break
-      }
+  return configured.replace(/\/+$/, '')
+}
+
+const buildUrl = (path: string, query?: Record<string, QueryValue>): string => {
+  const url = new URL(`${resolveApiOrigin()}${PUBLIC_API_PREFIX}/${path.replace(/^\/+/, '')}`)
+
+  if (query) {
+    for (const [key, value] of Object.entries(query)) {
+      url.searchParams.set(key, String(value))
     }
-    return Promise.reject(error)
   }
-)
 
-export default api
+  return url.toString()
+}
+
+const delay = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
+
+const isRetryable = (error: unknown): boolean => {
+  if (!(error instanceof PublicApiError) || error.status === null) return true
+  return error.status === 408 || error.status === 429 || error.status >= 500
+}
+
+const requestOnce = async <T>(url: string): Promise<BaseVo<T>> => {
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+  })
+
+  if (!response.ok) {
+    if (response.status === 500) {
+      console.error(`Public API returned HTTP 500 for ${url}`)
+    }
+    throw new PublicApiError(`Public API request failed with status ${response.status}`, response.status)
+  }
+
+  return (await response.json()) as BaseVo<T>
+}
+
+export async function apiGet<T>(path: string, query?: Record<string, QueryValue>): Promise<BaseVo<T>> {
+  // Postpone before any network I/O so a build-time prerender cannot bake a failed response.
+  await connection()
+
+  const url = buildUrl(path, query)
+  let lastError: unknown
+
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
+    try {
+      return await requestOnce<T>(url)
+    } catch (error) {
+      unstable_rethrow(error)
+      lastError = error
+      if (attempt === MAX_RETRIES || !isRetryable(error)) break
+      await delay(RETRY_BASE_DELAY_MS * (attempt + 1))
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new PublicApiError('Public API request failed', null)
+}

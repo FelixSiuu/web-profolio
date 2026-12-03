@@ -1,5 +1,6 @@
-import api from './api'
+import { unstable_rethrow } from 'next/navigation'
 import type { ProjectDetailResponse, ProjectListResponse } from '@/features/projects/domain/project.types'
+import { apiGet } from '@/services/api'
 
 const username = 'felix'
 
@@ -12,62 +13,55 @@ const toFailVo = (message: string): FailVo => ({
 
 const safeGet = async <T>(url: string): Promise<BaseVo<T>> => {
   try {
-    return await api.get<T>(url)
-  } catch {
+    return await apiGet<T>(url)
+  } catch (error) {
+    unstable_rethrow(error)
     return toFailVo(`Failed to fetch ${url}`)
   }
 }
 
 export const aboutService = {
   getAboutMe: async (): Promise<BaseVo<About[]>> => {
-    const url = `${username}/about`
-    return safeGet<About[]>(url)
+    return safeGet<About[]>(`${username}/about`)
   }
 }
 
 export const workingExpService = {
   getWorkingExp: async (): Promise<BaseVo<WorkingExperience[]>> => {
-    const url = `${username}/workingExperiences`
-    return safeGet<WorkingExperience[]>(url)
+    return safeGet<WorkingExperience[]>(`${username}/workingExperiences`)
   }
 }
 
 export const coreSkillsService = {
   getCoreSkills: async (): Promise<BaseVo<CoreSkill[]>> => {
-    const url = `${username}/coreSkills`
-    return safeGet<CoreSkill[]>(url)
+    return safeGet<CoreSkill[]>(`${username}/coreSkills`)
   }
 }
 
 export const educationService = {
   getEducation: async (): Promise<BaseVo<Education[]>> => {
-    const url = `${username}/education`
-    return safeGet<Education[]>(url)
+    return safeGet<Education[]>(`${username}/education`)
   }
 }
 
 export const contactService = {
   getContact: async (): Promise<BaseVo<Contact>> => {
-    const url = `${username}/contact`
-    return safeGet<Contact>(url)
+    return safeGet<Contact>(`${username}/contact`)
   }
 }
 
 export const avatarService = {
   getAvatar: async (): Promise<BaseVo<AvatarVo>> => {
-    const url = `${username}/avatar`
-    return safeGet<AvatarVo>(url)
+    return safeGet<AvatarVo>(`${username}/avatar`)
   }
 }
 
 export const projectsService = {
   getProjects: async (featured = false): Promise<BaseVo<ProjectListResponse[]>> => {
-    const url = `${username}/projects`
-    return api.get(url, { params: { featured } })
+    return apiGet<ProjectListResponse[]>(`${username}/projects`, { featured })
   },
 
   getProjectDetail: async (slug: string): Promise<BaseVo<ProjectDetailResponse>> => {
-    const url = `${username}/projects/${slug}`
-    return api.get(url)
+    return apiGet<ProjectDetailResponse>(`${username}/projects/${encodeURIComponent(slug)}`)
   }
 }

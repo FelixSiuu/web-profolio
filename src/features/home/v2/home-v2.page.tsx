@@ -1,3 +1,5 @@
+import { Suspense } from 'react'
+import { ExperienceFallback, FeaturedProjectsFallback, HeaderFallback, SkillMatrixFallback } from '@/components/api-fallbacks'
 import ContactCta from '@/components/contactCta'
 import MyHeader from '@/components/myHeader'
 import SectionTitle from '@/components/sectionTitle'
@@ -27,24 +29,32 @@ export default function HomeV2Page() {
               </div>
             </div>
 
-            <MyHeader />
+            <Suspense fallback={<HeaderFallback />}>
+              <MyHeader />
+            </Suspense>
           </div>
         </section>
 
         <section id="featured-projects" className="space-y-4">
           <SectionTitle>Featured Projects</SectionTitle>
-          <FeaturedProjectsSection />
+          <Suspense fallback={<FeaturedProjectsFallback />}>
+            <FeaturedProjectsSection />
+          </Suspense>
         </section>
 
         <section className="space-y-4">
           <SectionTitle>Experience Snapshot</SectionTitle>
-          <ExperienceSnapshotSection />
+          <Suspense fallback={<ExperienceFallback />}>
+            <ExperienceSnapshotSection />
+          </Suspense>
         </section>
 
         <section className="grid gap-8 lg:grid-cols-[1fr_1fr]">
           <div className="space-y-4">
             <SectionTitle>Skill Matrix</SectionTitle>
-            <SkillMatrixSection />
+            <Suspense fallback={<SkillMatrixFallback />}>
+              <SkillMatrixSection />
+            </Suspense>
           </div>
 
           <div className="space-y-4">

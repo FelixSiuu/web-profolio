@@ -1,10 +1,12 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Partial Prerendering: static shell at build, uncached holes stream per request.
+  // partialPrefetching is not part of Next.js 16.2.
+  cacheComponents: true,
   logging: {
     fetches: {
-      fullUrl: true // 顯示完整的網址，而不僅僅是路徑
+      fullUrl: true
     }
   }
 }

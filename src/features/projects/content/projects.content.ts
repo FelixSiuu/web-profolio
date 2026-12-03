@@ -1,7 +1,16 @@
+import { unstable_rethrow } from 'next/navigation'
 import type { ProjectDetail, ProjectDetailResponse, ProjectListItem, ProjectListResponse } from '@/features/projects/domain/project.types'
+import { PublicApiError } from '@/services/api'
 import { projectsService } from '@/services/myInfo.service'
 
 export const getProjectPath = (slug: string): string => `/projects/${slug}`
+
+export type ProjectListResult = {
+  items: ProjectListItem[]
+  unavailable: boolean
+}
+
+export type ProjectDetailResult = { status: 'ok'; project: ProjectDetail } | { status: 'missing' } | { status: 'unavailable' }
 
 const toListItem = (project: ProjectListResponse): ProjectListItem => {
   const { slug, sortOrder, name, value, summary, featured, heroImage, createTime, updateTime } = project
@@ -34,31 +43,31 @@ const toDetail = (project: ProjectDetailResponse): ProjectDetail => {
   }
 }
 
+const loadList = async (featured: boolean): Promise<ProjectListResult> => {
+  try {
+    const response = await projectsService.getProjects(featured)
+    if (!response.isSuccess) return { items: [], unavailable: true }
+    return { items: response.data.map(toListItem), unavailable: false }
+  } catch (error) {
+    unstable_rethrow(error)
+    return { items: [], unavailable: true }
+  }
+}
+
 export const projectsContent = {
-  getAllList: async (): Promise<ProjectListItem[]> => {
-    try {
-      const response = await projectsService.getProjects(false)
-      return response.isSuccess ? response.data.map(toListItem) : []
-    } catch {
-      return []
-    }
-  },
+  getAllList: async (): Promise<ProjectListResult> => loadList(false),
 
-  getFeaturedList: async (): Promise<ProjectListItem[]> => {
-    try {
-      const response = await projectsService.getProjects(true)
-      return response.isSuccess ? response.data.map(toListItem) : []
-    } catch {
-      return []
-    }
-  },
+  getFeaturedList: async (): Promise<ProjectListResult> => loadList(true),
 
-  getDetailBySlug: async (slug: string): Promise<ProjectDetail | undefined> => {
+  getDetailBySlug: async (slug: string): Promise<ProjectDetailResult> => {
     try {
       const response = await projectsService.getProjectDetail(slug)
-      return response.isSuccess ? toDetail(response.data) : undefined
-    } catch {
-      return undefined
+      if (!response.isSuccess) return { status: 'missing' }
+      return { status: 'ok', project: toDetail(response.data) }
+    } catch (error) {
+      unstable_rethrow(error)
+      if (error instanceof PublicApiError && error.status === 404) return { status: 'missing' }
+      return { status: 'unavailable' }
     }
   }
 }
