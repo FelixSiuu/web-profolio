@@ -1,5 +1,6 @@
 import type { ProjectListItem } from '@/features/projects/domain/project.types'
 import { getProjectPath } from '@/features/projects/content/projects.content'
+import ProjectCover from '@/features/projects/ui/project-cover'
 import Link from 'next/link'
 
 type ProjectCardProps = {
@@ -20,6 +21,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </li>
         ))}
       </ul>
+      <ProjectCover className="mt-4" heroImage={project.heroImage} title={project.name} fit="cover" loading="lazy" />
       <Link href={getProjectPath(project.slug)} className="mt-5 inline-block text-sm font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4">
         View details
       </Link>

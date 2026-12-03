@@ -80,3 +80,8 @@ declare interface Contact {
 declare interface AvatarVo {
   url: string
 }
+
+declare interface ProjectImageVo {
+  url: string
+  caption: string | null
+}

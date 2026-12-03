@@ -4,7 +4,7 @@ import { projectsService } from '@/services/myInfo.service'
 export const getProjectPath = (slug: string): string => `/projects/${slug}`
 
 const toListItem = (project: ProjectListResponse): ProjectListItem => {
-  const { slug, sortOrder, name, value, summary, featured, createTime, updateTime } = project
+  const { slug, sortOrder, name, value, summary, featured, heroImage, createTime, updateTime } = project
   return {
     slug,
     sortOrder,
@@ -13,6 +13,7 @@ const toListItem = (project: ProjectListResponse): ProjectListItem => {
     summary,
     stack: project.stacks ?? [],
     isFeatured: featured,
+    heroImage: heroImage ?? null,
     createTime,
     updateTime
   }
