@@ -1,3 +1,4 @@
+import SectionUnavailable from '@/components/section-unavailable'
 import { coreSkillsService } from '@/services/myInfo.service'
 import { mapToSkillGroups } from '@/features/skills/domain/skill-group.model'
 import SkillGroupCard from '@/features/skills/ui/skill-group-card'
@@ -5,7 +6,7 @@ import SkillGroupCard from '@/features/skills/ui/skill-group-card'
 export default async function SkillMatrixSection() {
   const response = await coreSkillsService.getCoreSkills()
 
-  if (!response.isSuccess) return <p className="text-sm text-zinc-600">Skill data is temporarily unavailable.</p>
+  if (!response.isSuccess) return <SectionUnavailable>Skill data is temporarily unavailable.</SectionUnavailable>
 
   const groups = mapToSkillGroups(response.data)
 

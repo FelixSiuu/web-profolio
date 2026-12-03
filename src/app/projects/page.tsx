@@ -1,4 +1,7 @@
+import { Suspense } from 'react'
+import { ProjectIndexFallback } from '@/components/api-fallbacks'
 import SectionTitle from '@/components/sectionTitle'
+import SectionUnavailable from '@/components/section-unavailable'
 import { projectsContent } from '@/features/projects/content/projects.content'
 import ProjectCard from '@/features/projects/ui/project-card'
 
@@ -7,9 +10,21 @@ export const metadata = {
   description: 'Selected frontend project case studies and implementation outcomes.'
 }
 
-export default async function ProjectsPage() {
-  const projects = await projectsContent.getAllList()
+async function ProjectIndex() {
+  const { items, unavailable } = await projectsContent.getAllList()
 
+  if (unavailable) return <SectionUnavailable>Projects are temporarily unavailable.</SectionUnavailable>
+
+  return (
+    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {items.map((project) => (
+        <ProjectCard key={project.slug} project={project} />
+      ))}
+    </div>
+  )
+}
+
+export default function ProjectsPage() {
   return (
     <main className="portfolio-page-bg min-h-full px-4 py-12 md:py-16">
       <div className="mx-auto w-full max-w-6xl space-y-8">
@@ -21,11 +36,9 @@ export default async function ProjectsPage() {
 
         <section className="space-y-4">
           <SectionTitle>All Projects</SectionTitle>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
+          <Suspense fallback={<ProjectIndexFallback />}>
+            <ProjectIndex />
+          </Suspense>
         </section>
       </div>
     </main>

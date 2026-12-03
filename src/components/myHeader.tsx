@@ -4,19 +4,18 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Separator } from './ui/separator'
 import AboutMe from './aboutMe'
 import { Mail, Phone } from 'lucide-react'
-import { avatarService, contactService } from '@/services/myInfo.service'
-
+import { aboutService, avatarService, contactService } from '@/services/myInfo.service'
 
 export default async function MyHeader() {
-  const [contactResponse, avatarResponse] = await Promise.all([contactService.getContact().catch(() => null), avatarService.getAvatar().catch(() => null)])
+  const [contactResponse, avatarResponse, aboutResponse] = await Promise.all([contactService.getContact(), avatarService.getAvatar(), aboutService.getAboutMe()])
 
-  const contact = contactResponse?.isSuccess ? contactResponse.data : null
+  const contact = contactResponse.isSuccess ? contactResponse.data : null
   const displayName = contact?.displayName ? contact.displayName : 'Siu Chi Fai'
   const phone = contact?.phone ?? ''
   const email = contact?.email ?? ''
   const showPhone = Boolean(phone)
   const showEmail = Boolean(email)
-  const avatarUrl = avatarResponse?.isSuccess ? avatarResponse.data.url : '/images/avatar_felixsiu.jpeg'
+  const avatarUrl = avatarResponse.isSuccess ? avatarResponse.data.url : '/images/avatar_felixsiu.jpeg'
 
   return (
     <header>
@@ -25,7 +24,7 @@ export default async function MyHeader() {
           {/* left column */}
           <CardTitle>{displayName}</CardTitle>
           <CardContent>
-            <AboutMe />
+            <AboutMe response={aboutResponse} />
           </CardContent>
 
           {/* right column */}

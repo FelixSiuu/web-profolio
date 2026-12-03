@@ -1,18 +1,15 @@
-import { REVALIDATE_TIME } from '@/config'
-import { aboutService } from '@/services/myInfo.service'
+import SectionUnavailable from '@/components/section-unavailable'
 
-export const revalidate = REVALIDATE_TIME
+type AboutMeProps = {
+  response: BaseVo<About[]>
+}
 
-export default async function AboutMe() {
-  const response = await aboutService.getAboutMe()
-
-  const { data, isSuccess } = response
-
-  if (!isSuccess) return <div>加載出錯了！</div>
+export default function AboutMe({ response }: AboutMeProps) {
+  if (!response.isSuccess) return <SectionUnavailable>About text is temporarily unavailable.</SectionUnavailable>
 
   return (
     <>
-      {data.map((item) => {
+      {response.data.map((item) => {
         return (
           <p key={item.id} className="leading-relaxed mb-2">
             {item.paragraph}
