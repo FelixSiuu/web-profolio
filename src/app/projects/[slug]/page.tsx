@@ -1,4 +1,5 @@
 import { getProjectPath, projectsContent } from '@/features/projects/content/projects.content'
+import ProjectCover from '@/features/projects/ui/project-cover'
 import type { Metadata } from 'next'
 import { cache } from 'react'
 import Link from 'next/link'
@@ -58,6 +59,8 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               </span>
             ))}
           </div>
+
+          <ProjectCover className="mt-6" heroImage={project.heroImage} title={project.name} fit="contain" showCaption />
 
           <dl className="mt-6 grid gap-4 text-sm md:grid-cols-2">
             <div className="portfolio-card bg-white p-4">

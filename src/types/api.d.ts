@@ -68,10 +68,6 @@ declare interface SocialLinks {
   linkedin?: string
 }
 
-declare interface PublicMap {
-  [key: string]: boolean
-}
-
 declare interface Contact {
   displayName: string | null
   title: string | null
@@ -79,11 +75,13 @@ declare interface Contact {
   phone: string | null
   address: string | null
   socialLinks: SocialLinks | null
-  publicMap: PublicMap | null
-  createTime: string | null
-  updateTime: string | null
 }
 
 declare interface AvatarVo {
   url: string
+}
+
+declare interface ProjectImageVo {
+  url: string
+  caption: string | null
 }

@@ -6,6 +6,7 @@ export type ProjectListItem = {
   summary: string
   stack: string[]
   isFeatured: boolean
+  heroImage?: ProjectImageVo | null
   createTime?: string
   updateTime?: string
 }
@@ -29,6 +30,7 @@ export type ProjectListResponse = {
   // Backend returns stack names as a pre-sorted string list.
   stacks: string[]
   featured: boolean
+  heroImage?: ProjectImageVo | null
   createTime?: string
   updateTime?: string
 }
