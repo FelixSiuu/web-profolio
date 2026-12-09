@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono, Noto_Sans, Playfair_Display } from 'next/font/google'
 import './globals.css'
+import SiteFooter from '@/components/siteFooter'
 import { cn } from '@/lib/utils'
 
 const playfairDisplayHeading = Playfair_Display({ subsets: ['latin'], variable: '--font-heading' })
@@ -29,7 +30,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={cn('h-full', 'antialiased', geistSans.variable, geistMono.variable, 'font-sans', notoSans.variable, playfairDisplayHeading.variable)}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <div className="portfolio-page-bg flex min-h-full flex-1 flex-col">
+          {children}
+          <SiteFooter />
+        </div>
+      </body>
     </html>
   )
 }

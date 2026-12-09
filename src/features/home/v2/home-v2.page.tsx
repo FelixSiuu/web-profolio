@@ -1,6 +1,5 @@
 import { Suspense } from 'react'
 import { ExperienceFallback, FeaturedProjectsFallback, HeaderFallback, SkillMatrixFallback } from '@/components/api-fallbacks'
-import ContactCta from '@/components/contactCta'
 import MyHeader from '@/components/myHeader'
 import SectionTitle from '@/components/sectionTitle'
 import WorkingStyle from '@/components/workingStyle'
@@ -10,7 +9,7 @@ import SkillMatrixSection from '@/features/skills/sections/skill-matrix.section'
 
 export default function HomeV2Page() {
   return (
-    <main className="portfolio-page-bg relative flex-1 overflow-hidden px-4 py-12 md:py-16">
+    <main className="relative flex-1 overflow-hidden px-4 py-12 md:py-16">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-y-14">
         <section className="portfolio-surface p-7 backdrop-blur md:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
@@ -63,10 +62,6 @@ export default function HomeV2Page() {
               <WorkingStyle />
             </section>
           </div>
-        </section>
-
-        <section id="contact">
-          <ContactCta />
         </section>
       </div>
     </main>

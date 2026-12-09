@@ -26,7 +26,7 @@ async function ProjectIndex() {
 
 export default function ProjectsPage() {
   return (
-    <main className="portfolio-page-bg min-h-full px-4 py-12 md:py-16">
+    <main className="flex-1 px-4 py-12 md:py-16">
       <div className="mx-auto w-full max-w-6xl space-y-8">
         <section className="portfolio-surface p-7 md:p-10">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-ink-soft)]">Project Index</p>
