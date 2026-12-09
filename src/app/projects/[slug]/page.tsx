@@ -1,4 +1,5 @@
 import { ProjectDetailFallback } from '@/components/api-fallbacks'
+import Breadcrumb from '@/components/breadcrumb'
 import SectionUnavailable from '@/components/section-unavailable'
 import { getProjectPath, projectsContent, type ProjectDetailResult } from '@/features/projects/content/projects.content'
 import ProjectCover from '@/features/projects/ui/project-cover'
@@ -46,7 +47,8 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
 
   if (result.status === 'unavailable') {
     return (
-      <article className="mx-auto w-full max-w-5xl">
+      <article className="mx-auto w-full max-w-5xl space-y-8">
+        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Projects', href: '/projects' }, { label: 'Project unavailable' }]} />
         <section className="portfolio-surface p-7 md:p-10">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-ink-soft)]">Case Study</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--portfolio-ink-strong)]">Project unavailable</h1>
@@ -67,6 +69,7 @@ async function ProjectDetailContent({ params }: ProjectDetailPageProps) {
 
   return (
     <article className="mx-auto w-full max-w-5xl space-y-8">
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Projects', href: '/projects' }, { label: project.name }]} />
       <section className="portfolio-surface p-7 md:p-10">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-ink-soft)]">Case Study</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--portfolio-ink-strong)] md:text-5xl">{project.name}</h1>

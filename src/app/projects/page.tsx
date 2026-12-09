@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import { ProjectIndexFallback } from '@/components/api-fallbacks'
+import Breadcrumb from '@/components/breadcrumb'
 import SectionTitle from '@/components/sectionTitle'
 import SectionUnavailable from '@/components/section-unavailable'
 import { projectsContent } from '@/features/projects/content/projects.content'
@@ -28,6 +29,7 @@ export default function ProjectsPage() {
   return (
     <main className="flex-1 px-4 py-12 md:py-16">
       <div className="mx-auto w-full max-w-6xl space-y-8">
+        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Projects' }]} />
         <section className="portfolio-surface p-7 md:p-10">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-ink-soft)]">Project Index</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--portfolio-ink-strong)] md:text-4xl">Case Studies and Product Work</h1>
