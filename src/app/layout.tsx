@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono, Noto_Sans, Playfair_Display } from 'next/font/google'
 import './globals.css'
+import ContactMessageForm from '@/components/contactMessageForm'
 import SiteFooter from '@/components/siteFooter'
 import { cn } from '@/lib/utils'
 
@@ -33,7 +34,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <div className="portfolio-page-bg flex min-h-full flex-1 flex-col">
           {children}
-          <SiteFooter />
+          <SiteFooter messageForm={<ContactMessageForm />} />
         </div>
       </body>
     </html>

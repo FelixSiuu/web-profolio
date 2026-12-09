@@ -2,7 +2,9 @@ import { unstable_rethrow } from 'next/navigation'
 import type { ProjectDetailResponse, ProjectListResponse } from '@/features/projects/domain/project.types'
 import { apiGet } from '@/services/api'
 
-const username = 'felix'
+export const publicUsername = 'felix'
+
+const username = publicUsername
 
 const toFailVo = (message: string): FailVo => ({
   isSuccess: false,
