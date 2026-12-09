@@ -1,4 +1,5 @@
 import { Suspense } from 'react'
+import Link from 'next/link'
 import { ExperienceFallback, FeaturedProjectsFallback, HeaderFallback, SkillMatrixFallback } from '@/components/api-fallbacks'
 import MyHeader from '@/components/myHeader'
 import SectionTitle from '@/components/sectionTitle'
@@ -39,6 +40,9 @@ export default function HomeV2Page() {
           <Suspense fallback={<FeaturedProjectsFallback />}>
             <FeaturedProjectsSection />
           </Suspense>
+          <Link href="/projects" className="inline-flex rounded-full border border-[var(--portfolio-border)] bg-[var(--portfolio-surface)] px-5 py-2.5 text-sm font-medium text-[var(--portfolio-ink-strong)] transition hover:bg-[var(--portfolio-surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950">
+            View more
+          </Link>
         </section>
 
         <section className="space-y-4">
