@@ -36,13 +36,17 @@ export default function HomeV2Page() {
         </section>
 
         <section id="featured-projects" className="space-y-4">
-          <SectionTitle>Featured Projects</SectionTitle>
-          <Suspense fallback={<FeaturedProjectsFallback />}>
-            <FeaturedProjectsSection />
-          </Suspense>
-          <Link href="/projects" className="inline-flex rounded-full border border-[var(--portfolio-border)] bg-[var(--portfolio-surface)] px-5 py-2.5 text-sm font-medium text-[var(--portfolio-ink-strong)] transition hover:bg-[var(--portfolio-surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950">
-            View more
-          </Link>
+          <div className="flex justify-between items-center">
+            <SectionTitle>Featured Projects</SectionTitle>
+            <Link href="/projects" className=" underline decoration-zinc-300 underline-offset-4 text-sm font-medium text-black transition hover:text-zinc-600">
+              View more
+            </Link>
+          </div>
+          <div className="space-y-4">
+            <Suspense fallback={<FeaturedProjectsFallback />}>
+              <FeaturedProjectsSection />
+            </Suspense>
+          </div>
         </section>
 
         <section className="space-y-4">
