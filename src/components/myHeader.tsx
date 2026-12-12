@@ -5,7 +5,10 @@ import { Separator } from './ui/separator'
 import AboutMe from './aboutMe'
 import { Mail, Phone } from 'lucide-react'
 import { aboutService, avatarService, contactService } from '@/services/myInfo.service'
-import { en } from '@/i18n/en'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveLocale } from '@/i18n/locale'
+
+const dictionary = getDictionary(resolveLocale())
 
 export default async function MyHeader() {
   const [contactResponse, avatarResponse, aboutResponse] = await Promise.all([contactService.getContact(), avatarService.getAvatar(), aboutService.getAboutMe()])
@@ -36,7 +39,7 @@ export default async function MyHeader() {
             </Avatar>
           </CardAvatar>
           <CardAction className="hidden">
-            <Button>{en.home.contact}</Button>
+            <Button>{dictionary.home.contact}</Button>
           </CardAction>
         </CardHeader>
 

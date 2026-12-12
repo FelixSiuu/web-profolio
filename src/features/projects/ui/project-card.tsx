@@ -1,8 +1,11 @@
 import type { ProjectListItem } from '@/features/projects/domain/project.types'
 import { getProjectPath } from '@/features/projects/content/projects.content'
 import ProjectCover from '@/features/projects/ui/project-cover'
-import { en } from '@/i18n/en'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveLocale } from '@/i18n/locale'
 import Link from 'next/link'
+
+const dictionary = getDictionary(resolveLocale())
 
 type ProjectCardProps = {
   project: ProjectListItem
@@ -11,7 +14,7 @@ type ProjectCardProps = {
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className="portfolio-card bg-white p-5 shadow-[0_1px_0_rgba(0,0,0,0.04)] transition hover:-translate-y-0.5 hover:shadow-lg">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">{en.projects.caseStudy}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">{dictionary.projects.caseStudy}</p>
       <h3 className="mt-2 text-lg font-semibold text-zinc-900">{project.name}</h3>
       <p className="mt-3 text-sm leading-6 text-zinc-700">{project.value}</p>
       <p className="mt-3 text-sm leading-6 text-zinc-600">{project.summary}</p>
@@ -24,7 +27,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       </ul>
       <ProjectCover className="mt-4" heroImage={project.heroImage} title={project.name} fit="cover" loading="lazy" />
       <Link href={getProjectPath(project.slug)} className="mt-5 inline-block text-sm font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4">
-        {en.projects.viewDetails}
+        {dictionary.projects.viewDetails}
       </Link>
     </article>
   )

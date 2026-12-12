@@ -1,12 +1,15 @@
 import SectionUnavailable from '@/components/section-unavailable'
 import { projectsContent } from '@/features/projects/content/projects.content'
 import ProjectCard from '@/features/projects/ui/project-card'
-import { en } from '@/i18n/en'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveLocale } from '@/i18n/locale'
+
+const dictionary = getDictionary(resolveLocale())
 
 export default async function FeaturedProjectsSection() {
   const { items, unavailable } = await projectsContent.getFeaturedList()
 
-  if (unavailable) return <SectionUnavailable>{en.unavailable.featuredProjects}</SectionUnavailable>
+  if (unavailable) return <SectionUnavailable>{dictionary.unavailable.featuredProjects}</SectionUnavailable>
 
   return (
     <div className="grid gap-5 md:grid-cols-3">

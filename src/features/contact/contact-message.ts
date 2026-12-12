@@ -1,4 +1,7 @@
-import { en } from '@/i18n/en'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveLocale } from '@/i18n/locale'
+
+const dictionary = getDictionary(resolveLocale())
 
 export const NAME_MAX_LENGTH = 80
 export const SUBJECT_MAX_LENGTH = 120
@@ -57,17 +60,17 @@ export const validateContactMessage = (input: ContactMessageInput): { ok: true; 
   const website = input.website
   const fieldErrors: ContactMessageFieldErrors = {}
 
-  if (!name) fieldErrors.name = en.contactForm.nameRequired
-  else if (name.length > NAME_MAX_LENGTH) fieldErrors.name = en.contactForm.nameTooLong(NAME_MAX_LENGTH)
+  if (!name) fieldErrors.name = dictionary.contactForm.nameRequired
+  else if (name.length > NAME_MAX_LENGTH) fieldErrors.name = dictionary.contactForm.nameTooLong(NAME_MAX_LENGTH)
 
-  if (!email) fieldErrors.email = en.contactForm.emailRequired
-  else if (!EMAIL_PATTERN.test(email)) fieldErrors.email = en.contactForm.emailInvalid
+  if (!email) fieldErrors.email = dictionary.contactForm.emailRequired
+  else if (!EMAIL_PATTERN.test(email)) fieldErrors.email = dictionary.contactForm.emailInvalid
 
-  if (subject.length > SUBJECT_MAX_LENGTH) fieldErrors.subject = en.contactForm.subjectTooLong(SUBJECT_MAX_LENGTH)
+  if (subject.length > SUBJECT_MAX_LENGTH) fieldErrors.subject = dictionary.contactForm.subjectTooLong(SUBJECT_MAX_LENGTH)
 
-  if (!message) fieldErrors.message = en.contactForm.messageRequired
-  else if (message.length < MESSAGE_MIN_LENGTH) fieldErrors.message = en.contactForm.messageTooShort(MESSAGE_MIN_LENGTH)
-  else if (message.length > MESSAGE_MAX_LENGTH) fieldErrors.message = en.contactForm.messageTooLong(MESSAGE_MAX_LENGTH)
+  if (!message) fieldErrors.message = dictionary.contactForm.messageRequired
+  else if (message.length < MESSAGE_MIN_LENGTH) fieldErrors.message = dictionary.contactForm.messageTooShort(MESSAGE_MIN_LENGTH)
+  else if (message.length > MESSAGE_MAX_LENGTH) fieldErrors.message = dictionary.contactForm.messageTooLong(MESSAGE_MAX_LENGTH)
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors }
 

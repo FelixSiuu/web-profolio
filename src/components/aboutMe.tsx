@@ -1,12 +1,15 @@
 import SectionUnavailable from '@/components/section-unavailable'
-import { en } from '@/i18n/en'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveLocale } from '@/i18n/locale'
+
+const dictionary = getDictionary(resolveLocale())
 
 type AboutMeProps = {
   response: BaseVo<About[]>
 }
 
 export default function AboutMe({ response }: AboutMeProps) {
-  if (!response.isSuccess) return <SectionUnavailable>{en.unavailable.about}</SectionUnavailable>
+  if (!response.isSuccess) return <SectionUnavailable>{dictionary.unavailable.about}</SectionUnavailable>
 
   return (
     <>
