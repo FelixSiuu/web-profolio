@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Noto_Sans, Playfair_Display } from 'next/font/google
 import './globals.css'
 import ContactMessageForm from '@/components/contactMessageForm'
 import SiteFooter from '@/components/siteFooter'
+import { en } from '@/i18n/en'
 import { cn } from '@/lib/utils'
 
 const playfairDisplayHeading = Playfair_Display({ subsets: ['latin'], variable: '--font-heading' })
@@ -20,8 +21,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Felix Siu',
-  description: 'Hi, This is Felix~~~~~~'
+  title: en.metadata.siteTitle,
+  description: en.metadata.siteDescription
 }
 
 export default function RootLayout({

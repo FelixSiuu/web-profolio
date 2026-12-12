@@ -5,6 +5,7 @@ import { Separator } from './ui/separator'
 import AboutMe from './aboutMe'
 import { Mail, Phone } from 'lucide-react'
 import { aboutService, avatarService, contactService } from '@/services/myInfo.service'
+import { en } from '@/i18n/en'
 
 export default async function MyHeader() {
   const [contactResponse, avatarResponse, aboutResponse] = await Promise.all([contactService.getContact(), avatarService.getAvatar(), aboutService.getAboutMe()])
@@ -35,7 +36,7 @@ export default async function MyHeader() {
             </Avatar>
           </CardAvatar>
           <CardAction className="hidden">
-            <Button>Contact</Button>
+            <Button>{en.home.contact}</Button>
           </CardAction>
         </CardHeader>
 

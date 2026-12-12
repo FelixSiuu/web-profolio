@@ -1,11 +1,12 @@
 import SectionUnavailable from '@/components/section-unavailable'
+import { en } from '@/i18n/en'
 
 type AboutMeProps = {
   response: BaseVo<About[]>
 }
 
 export default function AboutMe({ response }: AboutMeProps) {
-  if (!response.isSuccess) return <SectionUnavailable>About text is temporarily unavailable.</SectionUnavailable>
+  if (!response.isSuccess) return <SectionUnavailable>{en.unavailable.about}</SectionUnavailable>
 
   return (
     <>

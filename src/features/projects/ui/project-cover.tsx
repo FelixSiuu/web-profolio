@@ -1,5 +1,6 @@
+import { en } from '@/i18n/en'
+
 const PLACEHOLDER_SRC = '/images/project-placeholder-image.jpg'
-const PLACEHOLDER_ALT = 'Just a Cat'
 
 type ProjectCoverProps = {
   heroImage?: ProjectImageVo | null
@@ -15,13 +16,13 @@ const trimmed = (value: string | null | undefined): string => value?.trim() ?? '
 export const resolveProjectCover = (heroImage: ProjectImageVo | null | undefined, title: string) => {
   const url = trimmed(heroImage?.url)
   if (!url) {
-    return { src: PLACEHOLDER_SRC, alt: PLACEHOLDER_ALT, caption: null as string | null }
+    return { src: PLACEHOLDER_SRC, alt: en.projects.coverPlaceholderAlt, caption: null as string | null }
   }
 
   const caption = trimmed(heroImage?.caption)
   return {
     src: url,
-    alt: caption || trimmed(title) || 'Project cover',
+    alt: caption || trimmed(title) || en.projects.coverFallbackAlt,
     caption: caption || null
   }
 }

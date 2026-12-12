@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { en } from '@/i18n/en'
 
 export type BreadcrumbItem = {
   label: string
@@ -9,7 +10,7 @@ const linkClassName = 'font-medium text-black underline decoration-zinc-300 unde
 
 export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav aria-label="Breadcrumb">
+    <nav aria-label={en.breadcrumbs.label}>
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--portfolio-ink-soft)]">
         {items.map((item, index) => {
           const current = index === items.length - 1

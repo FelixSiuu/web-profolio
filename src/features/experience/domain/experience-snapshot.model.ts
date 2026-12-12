@@ -7,10 +7,10 @@ export type ExperienceSnapshotItem = {
   highlight: string | null
 }
 
-export const mapToExperienceSnapshot = (items: WorkingExperience[]): ExperienceSnapshotItem[] => {
+export const mapToExperienceSnapshot = (items: WorkingExperience[], nowLabel: string): ExperienceSnapshotItem[] => {
   return items.slice(0, 3).map((item) => ({
     id: item.id,
-    dateRange: `${item.startDate} - ${item.endDate ?? 'Now'}`,
+    dateRange: `${item.startDate} - ${item.endDate ?? nowLabel}`,
     jobTitle: item.jobTitle,
     company: item.company,
     location: item.location,

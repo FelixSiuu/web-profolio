@@ -4,6 +4,7 @@ import { ExperienceFallback, FeaturedProjectsFallback, HeaderFallback, SkillMatr
 import MyHeader from '@/components/myHeader'
 import SectionTitle from '@/components/sectionTitle'
 import WorkingStyle from '@/components/workingStyle'
+import { en } from '@/i18n/en'
 import ExperienceSnapshotSection from '@/features/experience/sections/experience-snapshot.section'
 import FeaturedProjectsSection from '@/features/projects/sections/featured-projects.section'
 import SkillMatrixSection from '@/features/skills/sections/skill-matrix.section'
@@ -15,16 +16,16 @@ export default function HomeV2Page() {
         <section className="portfolio-surface p-7 backdrop-blur md:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-ink-soft)]">Frontend Engineer Portfolio</p>
-              <h1 className="mt-3 text-3xl font-semibold leading-tight text-[var(--portfolio-ink-strong)] md:text-5xl">Designing fast, maintainable web experiences for real product teams.</h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--portfolio-ink)]">I focus on frontend architecture, performance, and cross-team execution. This site highlights selected project work, collaboration style, and the outcomes I delivered.</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-ink-soft)]">{en.home.eyebrow}</p>
+              <h1 className="mt-3 text-3xl font-semibold leading-tight text-[var(--portfolio-ink-strong)] md:text-5xl">{en.home.title}</h1>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--portfolio-ink)]">{en.home.description}</p>
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <a href="#featured-projects" className="rounded-full bg-[var(--portfolio-brand)] px-5 py-2.5 text-sm font-medium text-[var(--portfolio-brand-contrast)] transition hover:bg-[var(--portfolio-brand-strong)]">
-                  View Projects
+                  {en.home.viewProjects}
                 </a>
                 <a href="#contact" className="rounded-full border border-[var(--portfolio-border)] bg-[var(--portfolio-surface)] px-5 py-2.5 text-sm font-medium text-[var(--portfolio-ink-strong)] transition hover:bg-[var(--portfolio-surface-muted)]">
-                  Contact
+                  {en.home.contact}
                 </a>
               </div>
             </div>
@@ -37,9 +38,9 @@ export default function HomeV2Page() {
 
         <section id="featured-projects" className="space-y-4">
           <div className="flex justify-between items-center">
-            <SectionTitle>Featured Projects</SectionTitle>
+            <SectionTitle>{en.sections.featuredProjects}</SectionTitle>
             <Link href="/projects" className=" underline decoration-zinc-300 underline-offset-4 text-sm font-medium text-black transition hover:text-zinc-600">
-              View more
+              {en.sections.viewMore}
             </Link>
           </div>
           <div className="space-y-4">
@@ -50,7 +51,7 @@ export default function HomeV2Page() {
         </section>
 
         <section className="space-y-4">
-          <SectionTitle>Experience Snapshot</SectionTitle>
+          <SectionTitle>{en.sections.experienceSnapshot}</SectionTitle>
           <Suspense fallback={<ExperienceFallback />}>
             <ExperienceSnapshotSection />
           </Suspense>
@@ -58,7 +59,7 @@ export default function HomeV2Page() {
 
         <section className="grid gap-8 lg:grid-cols-[1fr_1fr]">
           <div className="space-y-4">
-            <SectionTitle>Skill Matrix</SectionTitle>
+            <SectionTitle>{en.sections.skillMatrix}</SectionTitle>
             <Suspense fallback={<SkillMatrixFallback />}>
               <SkillMatrixSection />
             </Suspense>
@@ -66,7 +67,7 @@ export default function HomeV2Page() {
 
           <div className="space-y-4">
             <section className="space-y-4">
-              <SectionTitle>Working Style</SectionTitle>
+              <SectionTitle>{en.sections.workingStyle}</SectionTitle>
               <WorkingStyle />
             </section>
           </div>
