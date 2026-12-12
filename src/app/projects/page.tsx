@@ -5,16 +5,20 @@ import SectionTitle from '@/components/sectionTitle'
 import SectionUnavailable from '@/components/section-unavailable'
 import { projectsContent } from '@/features/projects/content/projects.content'
 import ProjectCard from '@/features/projects/ui/project-card'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveLocale } from '@/i18n/locale'
+
+const dictionary = getDictionary(resolveLocale())
 
 export const metadata = {
-  title: 'Projects | Felix Siu',
-  description: 'Selected frontend project case studies and implementation outcomes.'
+  title: dictionary.metadata.projectsTitle,
+  description: dictionary.metadata.projectsDescription
 }
 
 async function ProjectIndex() {
   const { items, unavailable } = await projectsContent.getAllList()
 
-  if (unavailable) return <SectionUnavailable>Projects are temporarily unavailable.</SectionUnavailable>
+  if (unavailable) return <SectionUnavailable>{dictionary.unavailable.projects}</SectionUnavailable>
 
   return (
     <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -29,15 +33,15 @@ export default function ProjectsPage() {
   return (
     <main className="flex-1 px-4 py-12 md:py-16">
       <div className="mx-auto w-full max-w-6xl space-y-8">
-        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Projects' }]} />
+        <Breadcrumb items={[{ label: dictionary.breadcrumbs.home, href: '/' }, { label: dictionary.breadcrumbs.projects }]} />
         <section className="portfolio-surface p-7 md:p-10">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-ink-soft)]">Project Index</p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--portfolio-ink-strong)] md:text-4xl">Case Studies and Product Work</h1>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-[var(--portfolio-ink)]">A collection of frontend projects with context, implementation choices, and measurable outcomes.</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--portfolio-ink-soft)]">{dictionary.projects.indexEyebrow}</p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--portfolio-ink-strong)] md:text-4xl">{dictionary.projects.indexTitle}</h1>
+          <p className="mt-4 max-w-3xl text-base leading-7 text-[var(--portfolio-ink)]">{dictionary.projects.indexDescription}</p>
         </section>
 
         <section className="space-y-4">
-          <SectionTitle>All Projects</SectionTitle>
+          <SectionTitle>{dictionary.sections.allProjects}</SectionTitle>
           <Suspense fallback={<ProjectIndexFallback />}>
             <ProjectIndex />
           </Suspense>

@@ -1,3 +1,8 @@
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveLocale } from '@/i18n/locale'
+
+const dictionary = getDictionary(resolveLocale())
+
 export const NAME_MAX_LENGTH = 80
 export const SUBJECT_MAX_LENGTH = 120
 export const MESSAGE_MIN_LENGTH = 10
@@ -55,17 +60,17 @@ export const validateContactMessage = (input: ContactMessageInput): { ok: true; 
   const website = input.website
   const fieldErrors: ContactMessageFieldErrors = {}
 
-  if (!name) fieldErrors.name = 'Name is required.'
-  else if (name.length > NAME_MAX_LENGTH) fieldErrors.name = `Name must be ${NAME_MAX_LENGTH} characters or fewer.`
+  if (!name) fieldErrors.name = dictionary.contactForm.nameRequired
+  else if (name.length > NAME_MAX_LENGTH) fieldErrors.name = dictionary.contactForm.nameTooLong(NAME_MAX_LENGTH)
 
-  if (!email) fieldErrors.email = 'Email is required.'
-  else if (!EMAIL_PATTERN.test(email)) fieldErrors.email = 'Enter a valid email address.'
+  if (!email) fieldErrors.email = dictionary.contactForm.emailRequired
+  else if (!EMAIL_PATTERN.test(email)) fieldErrors.email = dictionary.contactForm.emailInvalid
 
-  if (subject.length > SUBJECT_MAX_LENGTH) fieldErrors.subject = `Subject must be ${SUBJECT_MAX_LENGTH} characters or fewer.`
+  if (subject.length > SUBJECT_MAX_LENGTH) fieldErrors.subject = dictionary.contactForm.subjectTooLong(SUBJECT_MAX_LENGTH)
 
-  if (!message) fieldErrors.message = 'Message is required.'
-  else if (message.length < MESSAGE_MIN_LENGTH) fieldErrors.message = `Message must be at least ${MESSAGE_MIN_LENGTH} characters.`
-  else if (message.length > MESSAGE_MAX_LENGTH) fieldErrors.message = `Message must be ${MESSAGE_MAX_LENGTH} characters or fewer.`
+  if (!message) fieldErrors.message = dictionary.contactForm.messageRequired
+  else if (message.length < MESSAGE_MIN_LENGTH) fieldErrors.message = dictionary.contactForm.messageTooShort(MESSAGE_MIN_LENGTH)
+  else if (message.length > MESSAGE_MAX_LENGTH) fieldErrors.message = dictionary.contactForm.messageTooLong(MESSAGE_MAX_LENGTH)
 
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors }
 

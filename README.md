@@ -1,6 +1,6 @@
 # Felix Siu portfolio
 
-Public Next.js site (`felix-siu-profolio`) for the homepage, project index, and project detail pages. Profile and project content comes from the public API. The current package version is `0.4.0`.
+Public Next.js site (`felix-siu-profolio`) for the homepage, project index, and project detail pages. Profile and project content comes from the public API. The current package version is `0.5.0`.
 
 ## Getting started
 
@@ -51,6 +51,16 @@ The footer message slot (`data-slot="contact-message"`) holds the contact form. 
 `#featured-projects` on the home page has a “View more” text link to the right of the section title. It is a Next.js `Link` to `/projects`, underlined, with `hover:text-zinc-600`.
 
 The home page has no breadcrumb. `/projects` shows `Home / Projects`. `/projects/[slug]` shows `Home / Projects / {project name}` when the project loads, and `Home / Projects / Project unavailable` when that read fails. A missing project renders `Home / Projects / Not found`. The trail is `<nav aria-label="Breadcrumb">`. Ancestors are links. The current page is not a link and has `aria-current="page"`.
+
+## Copy and locale
+
+Public UI strings live in `src/i18n` as three dictionaries: `en`, `zh-HK`, and `zh-CN`. `en` defines the dictionary shape. `getDictionary` returns the dictionary for a locale.
+
+`Locale` is `'en' | 'zh-HK' | 'zh-CN'`. `resolveLocale` accepts that locale or null and returns the default, `en`, when no locale is passed. Screens call it with no argument, so the site still displays English. `html lang` is that resolved locale. There is no language switch.
+
+Noto Sans stays the primary sans face (`--font-sans`). Noto Sans SC is loaded behind it, and behind the heading face, as `--font-noto-sans-sc`. Traditional and Simplified Chinese glyphs use Noto Sans SC. Preload is off, so an English page does not download that face up front.
+
+The public API contract is unchanged in `0.5.0`.
 
 ## Public API
 

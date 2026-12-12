@@ -2,11 +2,15 @@ import SectionUnavailable from '@/components/section-unavailable'
 import { coreSkillsService } from '@/services/myInfo.service'
 import { mapToSkillGroups } from '@/features/skills/domain/skill-group.model'
 import SkillGroupCard from '@/features/skills/ui/skill-group-card'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveLocale } from '@/i18n/locale'
+
+const dictionary = getDictionary(resolveLocale())
 
 export default async function SkillMatrixSection() {
   const response = await coreSkillsService.getCoreSkills()
 
-  if (!response.isSuccess) return <SectionUnavailable>Skill data is temporarily unavailable.</SectionUnavailable>
+  if (!response.isSuccess) return <SectionUnavailable>{dictionary.unavailable.skills}</SectionUnavailable>
 
   const groups = mapToSkillGroups(response.data)
 

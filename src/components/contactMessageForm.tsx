@@ -3,6 +3,10 @@
 import { useActionState, useEffect, useRef, useState } from 'react'
 import { initialContactMessageState, type ContactMessageField } from '@/features/contact/contact-message'
 import { sendContactMessage } from '@/features/contact/send-contact-message'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveLocale } from '@/i18n/locale'
+
+const dictionary = getDictionary(resolveLocale())
 
 const fieldClassName = 'mt-1 w-full rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-sm text-white outline-none placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-white/80 aria-invalid:border-rose-200'
 
@@ -25,19 +29,19 @@ export default function ContactMessageForm() {
     if (state.status === 'success') formRef.current?.reset()
   }, [state])
 
-  const statusText = pending ? 'Sending your message…' : state.formMessage
+  const statusText = pending ? dictionary.contactForm.sendingStatus : state.formMessage
 
   return (
     <form ref={formRef} action={formAction} noValidate className="mt-6 grid gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="contact-message-name" name="name" label="Name" autoComplete="name" value={fields.name} onValueChange={(value) => setFields((current) => ({ ...current, name: value }))} error={state.fieldErrors.name} />
-        <Field id="contact-message-email" name="email" label="Email" type="email" autoComplete="email" value={fields.email} onValueChange={(value) => setFields((current) => ({ ...current, email: value }))} error={state.fieldErrors.email} />
+        <Field id="contact-message-name" name="name" label={dictionary.contactForm.name} autoComplete="name" value={fields.name} onValueChange={(value) => setFields((current) => ({ ...current, name: value }))} error={state.fieldErrors.name} />
+        <Field id="contact-message-email" name="email" label={dictionary.contactForm.email} type="email" autoComplete="email" value={fields.email} onValueChange={(value) => setFields((current) => ({ ...current, email: value }))} error={state.fieldErrors.email} />
       </div>
-      <Field id="contact-message-subject" name="subject" label="Subject" optional autoComplete="off" value={fields.subject} onValueChange={(value) => setFields((current) => ({ ...current, subject: value }))} error={state.fieldErrors.subject} />
-      <Field id="contact-message-message" name="message" label="Message" multiline autoComplete="off" value={fields.message} onValueChange={(value) => setFields((current) => ({ ...current, message: value }))} error={state.fieldErrors.message} />
+      <Field id="contact-message-subject" name="subject" label={dictionary.contactForm.subject} optional autoComplete="off" value={fields.subject} onValueChange={(value) => setFields((current) => ({ ...current, subject: value }))} error={state.fieldErrors.subject} />
+      <Field id="contact-message-message" name="message" label={dictionary.contactForm.message} multiline autoComplete="off" value={fields.message} onValueChange={(value) => setFields((current) => ({ ...current, message: value }))} error={state.fieldErrors.message} />
 
       <div className="sr-only" aria-hidden="true">
-        <label htmlFor="contact-message-website">Website</label>
+        <label htmlFor="contact-message-website">{dictionary.contactForm.website}</label>
         <input id="contact-message-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" className="h-px w-px border-0 p-0" />
       </div>
 
@@ -47,7 +51,7 @@ export default function ContactMessageForm() {
 
       <div>
         <button type="submit" disabled={pending} className="rounded-full bg-white px-4 py-2 text-sm font-medium text-zinc-900 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-60">
-          {pending ? 'Sending…' : 'Send message'}
+          {pending ? dictionary.contactForm.sendingButton : dictionary.contactForm.submit}
         </button>
       </div>
     </form>
@@ -100,7 +104,7 @@ function Field({
     <div>
       <label htmlFor={id} className="text-sm font-medium text-zinc-100">
         {label}
-        {optional ? <span className="ml-2 text-xs font-normal text-zinc-300">Optional</span> : null}
+        {optional ? <span className="ml-2 text-xs font-normal text-zinc-300">{dictionary.contactForm.optional}</span> : null}
       </label>
       {multiline ? <textarea {...shared} rows={5} /> : <input {...shared} type={type} />}
       {error ? (

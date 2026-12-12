@@ -4,11 +4,15 @@ import { headers } from 'next/headers'
 import { unstable_rethrow } from 'next/navigation'
 import { initialContactMessageState, readContactMessageInput, validateContactMessage, type ContactMessageFormState } from '@/features/contact/contact-message'
 import { postContactMessage } from '@/features/contact/post-contact-message'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveLocale } from '@/i18n/locale'
+
+const dictionary = getDictionary(resolveLocale())
 
 const unavailableState = (): ContactMessageFormState => ({
   ...initialContactMessageState,
   status: 'error',
-  formMessage: 'The message could not be sent. Please try again.'
+  formMessage: dictionary.contactForm.sendFailed
 })
 
 export async function sendContactMessage(_previous: ContactMessageFormState, formData: FormData): Promise<ContactMessageFormState> {
@@ -30,7 +34,7 @@ export async function sendContactMessage(_previous: ContactMessageFormState, for
       return {
         ...initialContactMessageState,
         status: 'success',
-        formMessage: 'Thanks, your message was sent.'
+        formMessage: dictionary.contactForm.sendSuccess
       }
     }
 
@@ -40,7 +44,7 @@ export async function sendContactMessage(_previous: ContactMessageFormState, for
         ...initialContactMessageState,
         status: 'rate-limited',
         cooldownSeconds: seconds,
-        formMessage: seconds === null ? 'Please wait before sending another message.' : `Please wait ${seconds} seconds before sending another message.`
+        formMessage: seconds === null ? dictionary.contactForm.rateLimited : dictionary.contactForm.rateLimitedSeconds(seconds)
       }
     }
 
@@ -48,7 +52,7 @@ export async function sendContactMessage(_previous: ContactMessageFormState, for
       return {
         ...initialContactMessageState,
         status: 'invalid',
-        formMessage: 'Please check the form and try again.'
+        formMessage: dictionary.contactForm.checkForm
       }
     }
 

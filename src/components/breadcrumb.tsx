@@ -1,4 +1,8 @@
 import Link from 'next/link'
+import { getDictionary } from '@/i18n/dictionary'
+import { resolveLocale } from '@/i18n/locale'
+
+const dictionary = getDictionary(resolveLocale())
 
 export type BreadcrumbItem = {
   label: string
@@ -9,7 +13,7 @@ const linkClassName = 'font-medium text-black underline decoration-zinc-300 unde
 
 export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav aria-label="Breadcrumb">
+    <nav aria-label={dictionary.breadcrumbs.label}>
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--portfolio-ink-soft)]">
         {items.map((item, index) => {
           const current = index === items.length - 1
